@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: employees-deploy
+  namespace: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: employees
+  template:
+    metadata:
+      labels:
+        app: employees
+    spec:
+      containers:
+        - name: web
+          image: aswindahal/web:v4
+          env:
+            - name: DBHOST
+              value: "mysql.db.svc.cluster.local"
+            - name: DBUSER
+              value: "root"
+            - name: DBPWD
+              value: "rootpass"
+            - name: DATABASE
+              value: "employees"
+            - name: DBPORT
+              value: "3306"
+            - name: APP_VERSION
+              value: "v4"
+          ports:
+            - containerPort: 8080
