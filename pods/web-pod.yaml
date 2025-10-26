@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: employees-web-pod
+  namespace: web
+  labels:
+    app: employees
+spec:
+  containers:
+    - name: web
+      image: aswindahal/web:v4
+      env:
+        - name: DBHOST
+          value: "mysql.db.svc.cluster.local"
+        - name: DBUSER
+          value: "root"
+        - name: DBPWD
+          value: "rootpass"
+        - name: DATABASE
+          value: "employees"
+        - name: DBPORT
+          value: "3306"
+        - name: APP_VERSION
+          value: "v4"
+      ports:
+        - containerPort: 8080
